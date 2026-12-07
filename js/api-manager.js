@@ -7,9 +7,13 @@
 class APIManager {
   constructor() {
     // API Keys (In production, these should be stored server-side)
-    this.googleApiKey = 'AIzaSyCe-2lIINAfvPEMx-hpOzxnB13fdRsXRYE';
-    this.tripAdvisorApiKey = 'A27E6A7FE3104B03B1EFE38DCBA0AA2E';
-    this.yelpApiKey = '0b6tmnOt1VjNk1sZMXrtqTKvtUWk2L2CV5HZIAjw16ynQK1nRXZ78CUbafZHO2kgArn1xZTDZO5BLvO87FqKFvgrNmtnZ42s_tDNEJWmxmao1d95-wX0LzB_Y40vaXYx';
+    // Keys are NOT stored in source. Supply them at runtime, e.g. a config script
+    // loaded before this file that sets window.GCR_API_KEYS = { google, tripAdvisor, yelp }.
+    // Empty string means the corresponding API is disabled.
+    const runtimeKeys = (typeof window !== 'undefined' && window.GCR_API_KEYS) || {};
+    this.googleApiKey = runtimeKeys.google || '';
+    this.tripAdvisorApiKey = runtimeKeys.tripAdvisor || '';
+    this.yelpApiKey = runtimeKeys.yelp || '';
 
     // API Endpoints
     this.googleBaseUrl = 'https://maps.googleapis.com/maps/api/place';
